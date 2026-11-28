@@ -54,3 +54,23 @@ native-image -jar target/repro.jar -o target/repro
 Clojure 1.12.7
 1
 ```
+
+## Direct linking
+
+```
+clojure -M:1.12:bench
+clojure -M:1.12:dl:bench
+clojure -M:bench
+clojure -M:dl:bench
+```
+
+Mean ns per call, criterium `quick-benchmark`, JDK 25:
+
+| | 1.12.7 | 1.12.7 + DL | master | master + DL |
+|---|---|---|---|---|
+| `(:a record)` | 2.02 | 0.95 | 1.25 | 2.91 |
+| `(get record :a)` | 3.11 | 3.14 | 3.50 | 2.48 |
+| `(:a map)` | 5.28 | 5.15 | 1.78 | 3.33 |
+| `(get map :a)` | 4.02 | 3.90 | 2.67 | 3.22 |
+
+With direct linking, `(:a record)` compiles to a call to `get-const-kw` instead of an `ILookupThunk` field read.
