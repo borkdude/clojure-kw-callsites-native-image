@@ -5,6 +5,10 @@ Clojure master (92ce2a8), GraalVM 25.0.4.
 `reflect-config.json` registers `clojure.lang.IFn` for the
 `findVirtual` lookup in `VarCallSite.bootstrap`.
 
+`src-java/repro/graal/Target_clojure_lang_VarCallSite.java` substitutes
+`VarCallSite.bootstrap` to return a `ConstantCallSite` bound to an invoker
+with a mutable delegate. With it, the native image prints `1`.
+
 ## Install Clojure master
 
 ```
