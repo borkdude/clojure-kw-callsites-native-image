@@ -1,0 +1,5 @@
+{:paths ["src" "resources"]
+ :deps {org.clojure/clojure {:mvn/version "1.13.0-master-SNAPSHOT"}}
+ :aliases {:build {:deps {io.github.clojure/tools.build {:mvn/version "0.10.14"}}
+                   :ns-default build}
+           :1.12 {:override-deps {org.clojure/clojure {:mvn/version "1.12.7"}}}}}
